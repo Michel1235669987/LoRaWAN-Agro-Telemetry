@@ -1,0 +1,25 @@
+# Telemetría sintética; NO mediciones de la parcela ni parámetros de radio.
+# Procedencia y límites de interpretación: docs/TELEMETRIA_EDAFICA_SINTETICA.md
+soil_telemetry:
+  source:
+    type: regional_reference_synthetic
+    location_reference: Quito-Pichincha
+    measured_on_parcel: false
+  moisture:
+    nominal_percent: 32.0  # Selección sintética; no humedad óptima agronómica.
+    normal_min_percent: 27.0
+    normal_max_percent: 38.0  # Límite de diseño, no medición.
+    absolute_min_percent: 20.0  # Límite de diseño, no medición.
+    absolute_max_percent: 42.0
+    variation_std_percent: 1.0  # Puntos porcentuales; parámetro de suavidad de software.
+    knot_interval_hours: 6.0  # Diseño del generador, no correlación medida.
+  temperature:
+    nominal_c: 13.0  # ESTIMACIÓN INICIAL; PENDIENTE DE VALIDACIÓN EXPERIMENTAL.
+    normal_min_c: 11.0
+    normal_max_c: 15.0
+    absolute_min_c: 9.0
+    absolute_max_c: 17.0
+    daily_amplitude_c: 1.5
+    noise_std_c: 0.2  # Desviación de los puntos de ruido antes de suavizar/limitar.
+    peak_hour_local: 15.0  # Fase sintética, no máximo térmico medido.
+    noise_knot_interval_hours: 1.0

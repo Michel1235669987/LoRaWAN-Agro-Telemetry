@@ -1,0 +1,8 @@
+# V2: entorno local. La GUI Tkinter permanece como legacy.
+numpy>=2.0,<3
+PyYAML>=6,<7
+paho-mqtt>=2,<3
+matplotlib>=3.10,<4
+pytest>=8,<10
+dash==4.5.0
+plotly==6.9.0

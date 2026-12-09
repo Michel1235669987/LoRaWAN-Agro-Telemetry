@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.docx binary
+# Los registros originales deben mantener su SHA-256 en cualquier sistema.
+calibration/**/dry.csv -text
+calibration/**/wet.csv -text
+calibration/**/*.json -text
+calibration/**/*.jsonl -text
+simulation/data/*.csv -text

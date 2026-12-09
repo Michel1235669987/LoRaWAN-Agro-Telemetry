@@ -1,0 +1,32 @@
+# Escenario inicial, NO calibrado en el sitio.
+# n=3.5 y sigma=4.47 dB son parámetros bibliográficos iniciales indicados
+# para este diseño. Consignar su referencia concreta en la tesis y contrastar
+# estos parámetros con las mediciones de campo antes de extraer conclusiones.
+# La pérdida <5% es un criterio posterior; no se fuerza en la simulación.
+# Carga explícita: simulator.simulation.run_simulation_from_yaml().
+radio:
+  region: AU915
+  bandwidth_hz: 125000
+  coding_rate: "4/5"
+  spreading_factor: 7
+  tx_power_dbm: 14.0
+
+propagation:
+  path_loss_model: log_distance  # Alternativa disponible: fspl (referencia ideal).
+  frequency_mhz: 917.5
+  reference_distance_m: 1.0     # Metros; PL(d0) se calcula mediante FSPL.
+  path_loss_exponent: 3.5      # Adimensional; pendiente de contraste experimental.
+
+channel:
+  shadowing_sigma_db: 4.47     # Desviación estándar gaussiana en dB, no varianza.
+  noise_figure_db: 6.0         # Figura de ruido inicial en dB.
+  random_seed: null           # Entero no negativo para reproducir una ejecución.
+
+reception:
+  receiver_sensitivity_dbm: -125.0  # Parámetro inicial para la configuración SF7.
+  snr_threshold_db: -7.5           # dB; contrastar con las condiciones del receptor.
+
+link_budget:
+  tx_gain_dbi: 0.0
+  rx_gain_dbi: 0.0
+  extra_loss_db: 0.0

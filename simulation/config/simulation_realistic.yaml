@@ -1,0 +1,125 @@
+# Perfil adicional; no reemplaza ni cambia config/simulation.yaml.
+# En esta etapa describe canales y geometría 3D, sin conectar aún este perfil
+# al ejecutor ideal. Las alturas deben suministrarse explícitamente.
+# n=3.5, sigma=4.47 dB y NF=6 dB son parámetros iniciales del escenario
+# realista, pendientes de calibración experimental; no mediciones del sitio.
+profile: realistic
+
+radio:
+  region: AU915
+  spreading_factor: 7
+  bandwidth_hz: 125000
+  coding_rate: "4/5"
+  tx_power_dbm: 14
+
+propagation:
+  model: log_distance
+  reference_distance_m: 1.0   # Metros.
+  path_loss_exponent: 3.5    # Adimensional; pendiente de calibración experimental.
+
+channel:
+  shadowing_sigma_db: 4.47   # Desviación estándar en dB; pendiente de calibración.
+  noise_figure_db: 6.0       # dB; pendiente de calibración experimental.
+
+geometry:
+  # Valores provisionales; no son mediciones definitivas del sitio.
+  # Podrán cambiar si la ubicación definitiva del nodo o del gateway cambia
+  # durante las pruebas de campo.
+  node_height_m: 1.5      # Altura aproximada inicial de la antena del nodo sobre el terreno (m).
+  gateway_height_m: 15.0  # Altura efectiva preliminar del gateway respecto al mismo plano de referencia (m).
+
+au915:
+  enabled_channels:
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+  selection_mode: random    # Alternativa para pruebas: round_robin.
+  random_seed: 42  # Semilla fija para que la selección aleatoria de canales AU915 sea reproducible entre ejecuciones.
+  # Uplink 500 kHz asociado, separado de los mensajes SF7/BW125.
+  associated_500khz_channel:
+    channel_index: 65
+    frequency_mhz: 917.5
+    bandwidth_hz: 500000
+    enabled: false
+
+realistic_shadowing:
+  model: spatial_temporal_ar1
+  # Valor bibliográfico inicial en dB; no es una medición de la parcela.
+  sigma_total_reference_db: 4.47
+  # Primera simulación realista previa a campo: se asignan provisionalmente
+  # los 4.47 dB completos a la componente espacial.
+  spatial_sigma_db: 4.47
+  # No implica ausencia de variación temporal real: todavía no hay mediciones
+  # de campo suficientes para cuantificarla sin inventar valores.
+  temporal_sigma_db: 0.0
+  # Inactivo en la práctica mientras la desviación temporal sea 0 dB.
+  temporal_rho: 0.0
+  random_seed: 42  # Semilla conservada para reproducibilidad.
+  # Tras las mediciones de campo podrán recalibrarse spatial_sigma_db,
+  # temporal_sigma_db y temporal_rho.
+  # Nunca modificar estos parámetros para forzar un PDR determinado.
+
+# Inventario pendiente de observación/medición; no se suponen obstáculos reales.
+# Análisis geométrico: no asigna pérdidas en dB ni decide recepción de paquetes.
+# Distancias horizontales; alturas sobre el mismo plano de referencia de antenas.
+environment:
+  fresnel_clearance_fraction: 0.60
+  positions:
+    P1:
+      obstacles: []
+    P2:
+      obstacles: []
+    P3:
+      obstacles: []
+    P4:
+      obstacles: []
+    P5:
+      obstacles: []
+    P6:
+      obstacles: []
+
+# Capa independiente: no aplicada todavía a los 576 paquetes.
+# Parámetros vegetation pendientes de bibliografía específica/calibración de campo.
+# Profundidad por obstáculo explícita; no se infiere de altura o tipo.
+# No sumar automáticamente P.833 y knife-edge para el mismo obstáculo.
+excess_loss:
+  diffraction:
+    enabled: true
+    model: itu_r_p526_knife_edge
+  vegetation:
+    enabled: true
+    model: itu_r_p833
+    gamma_db_per_m: null
+    max_attenuation_db: null
+
+reception:
+  # Sensibilidad típica de referencia para un gateway SX1302/SX1250,
+  # con SF7 y BW 125 kHz en la banda US915.
+  # Referencia de hardware: deberá contrastarse con el gateway utilizado finalmente.
+  receiver_sensitivity_dbm: -125.0
+  # Umbral inicial para SF7; configurable y ajustable si las mediciones o la
+  # documentación específica del equipo definitivo justifican otro valor.
+  snr_threshold_db: -7.5
+  # Ninguno de estos parámetros debe ajustarse para forzar un PDR determinado.
+
+link_budget:
+  # Megatrónica indica que el Heltec WiFi LoRa 32 V3 (ESP32-S3 + SX1262)
+  # incluye antena, pero su página de producto no especifica la ganancia.
+  # 0 dBi es una referencia neutra provisional para evitar una ganancia no
+  # documentada; NO significa que la antena Heltec tenga físicamente 0 dBi.
+  # Reemplazar cuando se identifique o mida la ganancia real de la antena del nodo.
+  tx_gain_dbi: 0.0
+  # Antena LoRa de 3 dBi incluida con el IoTeikXgo / ThinkNode G1 listado
+  # en Amazon (MT7628 + SX1302 + SX1250, 915 MHz; ASIN B0G6DWZ8Q7).
+  rx_gain_dbi: 3.0
+  # Aún no se cuantifican pérdidas adicionales de cable, conectores o montaje.
+  # 0 dB NO afirma que físicamente no existan dichas pérdidas.
+  extra_loss_db: 0.0
+  # Propagación, shadowing, Fresnel, difracción y vegetación se tratan en sus
+  # modelos separados; no incluirlos nuevamente aquí para evitar doble conteo.
+  # Fresnel describe el despeje geométrico, sin asignar por sí solo una pérdida.
